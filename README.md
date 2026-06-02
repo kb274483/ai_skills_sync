@@ -4,21 +4,9 @@ Zero-dependency Node.js CLI for syncing whitelisted AI skill folders through a p
 
 V1 only syncs skills. It does not sync commands, hooks, rules, agents, auth files, sessions, caches, history, SQLite databases, plugin state, or Git remotes.
 
-## Layout
-
-```txt
-work/ai-skills-sync/
-├── manifest.json
-├── skills/
-├── scripts/
-│   └── skill-sync.mjs
-└── tests/
-    └── skill-sync.test.mjs
-```
-
 ## Manifest
 
-`manifest.json` controls source priority and install targets.
+`manifest.json` controls which skills are synced, where they are exported from, and where they are installed.
 
 ```json
 {
@@ -42,7 +30,7 @@ work/ai-skills-sync/
 
 ## Commands
 
-Run commands from `work/ai-skills-sync/`.
+Run commands from this project directory.
 
 ```bash
 node scripts/skill-sync.mjs doctor
@@ -62,6 +50,16 @@ Options:
 --force
 ```
 
+## What It Does
+
+`export` copies the full folder for each skill listed in `manifest.json` into this repository's `skills/<skill-name>/` directory. It uses `sourcePriority` to choose the first valid local source.
+
+`install` copies repository skills into the configured target directories. By default, it installs missing skills and skips targets that already exist with different content.
+
+`discover` lists local skills that exist in configured source directories but are not yet managed by `manifest.json`.
+
+The CLI does not run `git add`, `git commit`, `git pull`, or `git push`.
+
 ## Work Computer Flow
 
 1. Install or update skills in Codex or Claude Code.
@@ -80,8 +78,6 @@ node scripts/skill-sync.mjs export
 
 5. Review, commit, and push with Git yourself.
 
-The CLI does not run `git add`, `git commit`, `git pull`, or `git push`.
-
 ## Personal Computer Flow
 
 1. Pull the private repository with Git yourself.
@@ -98,13 +94,30 @@ node scripts/skill-sync.mjs diff
 node scripts/skill-sync.mjs install
 ```
 
-4. If a local target already exists and differs, install will skip it. Use this only when you intentionally want to replace the local copy:
+4. If a local target already exists and differs, `install` will skip it. Use this only when you intentionally want to replace the local copy:
 
 ```bash
 node scripts/skill-sync.mjs install --force
 ```
 
 `--force` backs up the existing skill folder to `.backups/<timestamp>/<target>/<skill-name>/` before replacing it.
+
+## Status Output
+
+Common status words:
+
+```txt
+available   Local skill exists but is not in manifest.json
+exported    Skill was copied into this repository
+installed   Skill was copied into a target directory
+same        Repository and target content match
+missing     Expected skill folder or target is missing
+different   Repository and target content differ
+backed_up   Existing target was backed up before replacement
+unsupported Symlink or unsupported folder shape was found
+```
+
+`diff` exits with code `1` when it finds `missing`, `different`, or `unsupported`. That can be a normal status report, not necessarily a broken CLI.
 
 ## Copy Rules
 
