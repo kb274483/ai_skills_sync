@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "sourcePriority": [
+    "codex",
+    "claude",
+    "agents"
+  ],
+  "targets": {
+    "codex": "~/.codex/skills",
+    "claude": "~/.claude/skills",
+    "agents": "~/.agents/skills"
+  },
+  "skills": [
+    {
+      "name": "api-design",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "article-writing",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "backend-patterns",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "coding-standards",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "content-engine",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "database-migrations",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "deployment-patterns",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "docker-patterns",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "e2e-testing",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "frontend-design",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "frontend-patterns",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "gsap-core",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "gsap-frameworks",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "gsap-performance",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "gsap-plugins",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "gsap-scrolltrigger",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "gsap-timeline",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "gsap-utils",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "impeccable",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "market-research",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "search-first",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "security-review",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "tdd-workflow",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "theme-factory",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "verification-loop",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "name": "vue-best-practices",
+      "targets": [
+        "codex",
+        "claude",
+        "agents"
+      ]
+    }
+  ]
+}
